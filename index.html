@@ -4,83 +4,82 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>CRUD - Product Management System</title>
     <link rel="stylesheet" href="css/style.css">
-    
-    
 </head>
 <body>
-    
     <div class="crud">
         <header>
-            <!-- <div class="anime"></div> -->
             <h1>crud</h1>
             <p>product management system</p>
         </header>
+
         <section class="input">
             <input placeholder="title" type="text" id="title">
             <div class="price">
-
                 <div class="divInput">
-                    <input onkeyup="getTotal()" placeholder="price" type="number" id="price">
+                    <input placeholder="price" type="number" min="0" step="any" id="price">
                     <span class="bottom"></span>
                     <span class="right"></span>
                     <span class="top"></span>
                     <span class="left"></span>
                 </div>
                 <div class="divInput">
-                    <input onkeyup="getTotal()" placeholder="taxes" type="number" id="taxes">
+                    <input placeholder="taxes" type="number" min="0" step="any" id="taxes">
                     <span class="bottom"></span>
                     <span class="right"></span>
                     <span class="top"></span>
                     <span class="left"></span>
                 </div>
                 <div class="divInput">
-                    <input onkeyup="getTotal()" placeholder="ads" type="number" id="ads">
+                    <input placeholder="ads" type="number" min="0" step="any" id="ads">
                     <span class="bottom"></span>
                     <span class="right"></span>
                     <span class="top"></span>
                     <span class="left"></span>
                 </div>
                 <div class="divInput">
-                    <input onkeyup="getTotal()" placeholder="discount" type="number" id="discount">
+                    <input placeholder="discount" type="number" min="0" step="any" id="discount">
                     <span class="bottom"></span>
                     <span class="right"></span>
                     <span class="top"></span>
                     <span class="left"></span>
                 </div>
-                <small id="total">Enter the valid</small> 
+                <small id="total">Enter a valid price</small>
             </div>
-            <input placeholder="count" type="number" id="count">
+            <input placeholder="count (1-99)" type="number" min="1" max="99" id="count">
             <input placeholder="category" type="text" id="category">
-            <button id="submit">Create</button>
+            <p id="form-error" class="error-message" role="alert" aria-live="polite"></p>
+            <button type="button" id="submit">Create</button>
         </section>
-        <section class="outPut">
-            <input onkeyup="search(this.value)" type="text" id="searchBox">
-            <div class="Serch">
-                <button onclick="getSearchMood(this.id)" id="title">Serch By Name</button>
-                <button onclick="getSearchMood(this.id)" id="category">Serch By Category</button>
-            </div>
-            <div id="delete-all">
 
+        <section class="outPut">
+            <input type="text" id="searchBox" placeholder="Search by title">
+            <div class="search-actions">
+                <button type="button" id="search-title" data-search-mode="title">Search By Title</button>
+                <button type="button" id="search-category" data-search-mode="category">Search By Category</button>
             </div>
+            <div id="delete-all"></div>
             <table>
-                <tr>
-                    <th>ID</th>
-                    <th>Title</th>
-                    <th>Price</th>
-                    <th>Taxes</th>
-                    <th>Ads</th>
-                    <th>Discount</th>
-                    <th>Total</th>
-                    <th>Category</th>
-                    <th>Update</th>
-                    <th>Delete</th>
-                </tr>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Price</th>
+                        <th>Taxes</th>
+                        <th>Ads</th>
+                        <th>Discount</th>
+                        <th>Total</th>
+                        <th>Category</th>
+                        <th>Update</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
                 <tbody id="table"></tbody>
             </table>
         </section>
     </div>
-    <script src="maine.js" ></script>
+
+    <script src="main.js"></script>
 </body>
 </html>

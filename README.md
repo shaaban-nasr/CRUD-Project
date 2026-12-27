@@ -7,11 +7,12 @@ A client-side product management system built with vanilla HTML, CSS, and JavaSc
 ## Features
 
 - Create products with price, taxes, ads, discount, and category
-- Automatic total price calculation with visual validation feedback
-- Batch creation via the count field
+- Automatic total price calculation with inline validation feedback
+- Batch creation via the count field (1–99 cloned records)
 - Update existing product records inline via the main form
-- Delete individual products or clear all saved products
-- Search products by title or category
+- Delete individual products or clear all saved products safely
+- Case-insensitive search by title or category
+- XSS-safe DOM rendering using `textContent` and event delegation
 - Persist records in the browser using `localStorage`
 
 ## Tech Stack
@@ -33,13 +34,8 @@ Open `index.html` directly in your browser (or serve it with a local static serv
 
 ## Planned Improvements
 
-- Fix form validation edge case when submitting empty fields in create mode
-- Avoid `innerHTML` injection by escaping user input or using `textContent`
-- Replace `localStorage.clear()` with `localStorage.removeItem('products')`
-- Fix object reference cloning for bulk creation and deduplicate table rendering logic
-- Replace duplicate button `id` attributes with classes / event delegation
-- Rename `maine.js` to `main.js` and clean up debug `console.log` statements
-- Rebuild as a modern **React + TypeScript + Vite** app with schema validation and automated tests
+- Rebuild as a modern **React + TypeScript + Vite** app with schema validation (`Zod`) and automated tests (`Vitest` / `Playwright`)
+- Add a lightweight GitHub Actions CI workflow for linting and build checks
 
 ## License
 
